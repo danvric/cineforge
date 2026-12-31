@@ -59,8 +59,8 @@ public:
     bool render(const std::string& file, double seconds, int fps = 30,
                 int width = 640, int height = 360);
 
-private:
-    friend class Object;
+public:
+    // Internal render data; exposed for the renderer implementation.
     struct Item {
         double radius = 1;
         Vec3 position{0,1,0};
@@ -73,6 +73,8 @@ private:
         double power;
     };
 
+private:
+    friend class Object;
     std::vector<Item> items_;
     std::vector<Lamp> lamps_;
     bool has_ground_;
