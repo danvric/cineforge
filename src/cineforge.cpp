@@ -6,6 +6,7 @@
 #include <fstream>
 #include <limits>
 #include <vector>
+#include <utility>
 
 namespace cf {
 namespace {
@@ -184,7 +185,7 @@ bool Scene::render(const std::string& file,double seconds,int fps,int width,int 
     tag(f,"LIST"); u32(f,0); tag(f,"hdrl");
     tag(f,"avih"); u32(f,56);
     u32(f,1000000u/static_cast<std::uint32_t>(fps)); u32(f,0); u32(f,0);
-    u32(f,0x10); u32(f,frames); u32(f,0); u32(f,1); u32(f,frame_size);
+    u32(f,0); u32(f,frames); u32(f,0); u32(f,1); u32(f,frame_size);
     u32(f,width); u32(f,height); for(int i=0;i<4;i++)u32(f,0);
     tag(f,"LIST"); u32(f,116); tag(f,"strl");
     tag(f,"strh"); u32(f,56); tag(f,"vids"); tag(f,"DIB ");
